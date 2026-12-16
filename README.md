@@ -41,13 +41,15 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 
 ## Pobierz najnowszą wersję
 
-Zakładka **Releases** → najnowsze wydanie:
+<!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
+**Aktualna wersja: 0.4.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
-| System | Plik | Uwagi |
+| System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | `PerfoDaily-Setup-<wersja>.exe` | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | `PerfoDaily-<wersja>-mac-arm64.dmg` | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | `PerfoDaily-<wersja>-mac-x64.dmg` | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.4.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.0/PerfoDaily-Setup-0.4.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.4.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.0/PerfoDaily-0.4.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.4.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.0/PerfoDaily-0.4.0-mac-x64.dmg) | jw. |
+<!-- DOWNLOADS:END -->
 
 Pliki `PerfoDailyApp-*`, `latest.yml`, `latest-mac.yml` służą automatycznej aktualizacji aplikacji — nie pobieraj ich ręcznie.
 
