@@ -42,13 +42,13 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.4.1** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.4.2** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.4.1.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.1/PerfoDaily-Setup-0.4.1.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.4.1-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.1/PerfoDaily-0.4.1-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.4.1-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.1/PerfoDaily-0.4.1-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.4.2.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.2/PerfoDaily-Setup-0.4.2.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.4.2-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.2/PerfoDaily-0.4.2-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.4.2-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.2/PerfoDaily-0.4.2-mac-x64.dmg) | jw. |
 <!-- DOWNLOADS:END -->
 
 Pliki `PerfoDailyApp-*`, `latest.yml`, `latest-mac.yml` służą automatycznej aktualizacji aplikacji — nie pobieraj ich ręcznie.
