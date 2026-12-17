@@ -42,17 +42,25 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.6.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.7.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.6.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.6.0/PerfoDaily-Setup-0.6.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.6.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.6.0/PerfoDaily-0.6.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.6.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.6.0/PerfoDaily-0.6.0-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.7.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.7.0/PerfoDaily-Setup-0.7.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.7.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.7.0/PerfoDaily-0.7.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.7.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.7.0/PerfoDaily-0.7.0-mac-x64.dmg) | jw. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.7.0 — 2026-12-17
+
+- **Skrót dnia (P1-6):** na zakładce „Dziś” krótkie podsumowanie poranka — per konto najważniejsza sprawa, zmiana kosztu i przychodu vs średnia 7 dni, praca zespołu i wyniki weryfikacji. Pisze go Claude (gdy jest klucz API, bez danych osobowych), w przeciwnym razie szablon.
+- **Raport mailowy (P1-6):** lista mailingowa w Dane → Raport mailowy (odbiorca może dostawać tylko wybrane konto), wysyłka automatycznie po porannym przeliczeniu, test na wybrany adres. Wymaga wpisania serwera poczty (SMTP) i hasła skrzynki.
+- **Merchant Center (P1-2):** po wpisaniu ID Merchant Center w Kalibracji konta aplikacja codziennie pobiera dostępność i odrzucenia produktów (Merchant API) — karty „Feed” opierają się na nich zamiast na niepełnych danych z Ads. Nowa reguła: sprzedający produkt odrzucony w Merchant Center. **Po aktualizacji rozłącz i połącz ponownie konto Google** (nowe uprawnienie tylko do odczytu) i włącz „Merchant API” w projekcie Google Cloud.
+- **Sekrety w magazynie systemowym (P2-2):** na Windowsie hasła, klucze API i token Google są przechowywane w Menedżerze poświadczeń zamiast w pliku `.env` — przeniesienie odbywa się samo przy pierwszym uruchomieniu. Na macOS plik z uprawnieniami tylko dla właściciela (Pęk kluczy po podpisaniu aplikacji).
+- Automatyczne dodawanie nowych kolumn bazy przy aktualizacji (bez utraty danych).
 
 ### 0.6.0 — 2026-12-17
 
@@ -88,10 +96,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 - Błąd jednego źródła nie blokuje pozostałych; przy każdym źródle widać konkretny powód.
 - Wyszukiwane hasła pobierane tylko z kliknięciami (reguły i tak wymagają kosztu lub konwersji).
 - Wydania budują się po kolei — starsza wersja nie zostaje już oznaczona jako najnowsza.
-
-### 0.4.6 — 2026-12-16
-
-- Numer wersji w nagłówku aplikacji (z wersją aplikacji desktopowej, gdy się różni) i w podglądzie web.
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
