@@ -42,17 +42,21 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.4.9** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.4.10** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.4.9.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.9/PerfoDaily-Setup-0.4.9.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.4.9-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.9/PerfoDaily-0.4.9-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.4.9-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.9/PerfoDaily-0.4.9-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.4.10.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.10/PerfoDaily-Setup-0.4.10.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.4.10-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.10/PerfoDaily-0.4.10-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.4.10-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.4.10/PerfoDaily-0.4.10-mac-x64.dmg) | jw. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.4.10 — 2026-12-17
+
+- **Sieci firmowe z inspekcją SSL (np. Fortinet):** serwer ufa też certyfikatom z systemu (Pęk kluczy macOS, magazyn certyfikatów Windows), więc logowanie Google, pobieranie danych, aktualizacje i Claude działają w biurze, gdy IT wgra certyfikat firmowy do systemu. Wyłączenie: `PERFO_SYSTEM_CERTS=0`.
 
 ### 0.4.9 — 2026-12-16
 
@@ -82,11 +86,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ### 0.4.4 — 2026-12-16
 
 - Google Ads bez developer tokenu — dostęp przez projekt Google Cloud (poziom Explorer/Basic), zgodnie ze zmianą Google z września 2026.
-
-### 0.4.3 — 2026-12-16
-
-- Instalator Windows uruchamia aplikację z właściwej ścieżki (błąd „Nie można odnaleźć określonego pliku”).
-- Test instalacji aplikacji na Windowsie przy każdym wydaniu.
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
