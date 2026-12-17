@@ -42,17 +42,24 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.5.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.6.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.5.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.5.0/PerfoDaily-Setup-0.5.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.5.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.5.0/PerfoDaily-0.5.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.5.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.5.0/PerfoDaily-0.5.0-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.6.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.6.0/PerfoDaily-Setup-0.6.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.6.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.6.0/PerfoDaily-0.6.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.6.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.6.0/PerfoDaily-0.6.0-mac-x64.dmg) | jw. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.6.0 — 2026-12-17
+
+- **Performance Max (P1-1):** pobieranie grup plików (asset groups) z kosztami, konwersjami i siłą reklamy. Nowe reguły: słaba siła grupy przy dużym wydatku, grupa poniżej progu opłacalności, grupa wydająca bez konwersji, spadek ROAS grupy.
+- **Historia zmian z Google Ads (P1-3):** pobierana codziennie (30 dni wstecz). Nowa reguła „spadek przychodu po zmianie w kampanii” — kto, kiedy i co zmienił, przychód 7 dni przed vs po. Weryfikacja karty pokazuje, czy po „Zrobione” w Ads faktycznie była zmiana (i czyja). Automatyczne zmiany Google są pomijane.
+- **Uczciwsza weryfikacja (P2-4):** efekt poprawki jest korygowany o zmianę tej samej metryki u podobnych obiektów, których nikt nie ruszał (grupa kontrolna, min. 5 obiektów) — sezonowość i zmiany całego konta nie udają już sukcesu ani porażki. Nowy wynik: „pogorszenie”.
+- **Ceny konkurencji (P1-4):** połączenie z monitoringiem cen x-komu (dopasowanie po SKU). Nowa kategoria kart „Cena”: produkt nierentowny w kampanii i droższy od najtańszej konkurencji o ponad 5% (z informacją, czy to promocja konkurenta). Ustawienia i ręczne pobranie: Dane → Ceny konkurencji.
 
 ### 0.5.0 — 2026-12-17
 
@@ -85,11 +92,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ### 0.4.6 — 2026-12-16
 
 - Numer wersji w nagłówku aplikacji (z wersją aplikacji desktopowej, gdy się różni) i w podglądzie web.
-
-### 0.4.5 — 2026-12-16
-
-- „Sprawdź połączenia” przy błędzie Google Ads pokazuje listę kont Ads dostępnych dla połączonego konta Google (CID, nazwa, MCC).
-- Krótkie komunikaty błędów Google Ads po polsku z podpowiedzią, co poprawić.
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
