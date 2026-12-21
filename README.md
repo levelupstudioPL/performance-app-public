@@ -42,35 +42,24 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.8.2** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.9.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.8.2.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.2/PerfoDaily-Setup-0.8.2.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.8.2-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.2/PerfoDaily-0.8.2-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.8.2-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.2/PerfoDaily-0.8.2-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.9.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.9.0/PerfoDaily-Setup-0.9.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.9.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.9.0/PerfoDaily-0.9.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.9.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.9.0/PerfoDaily-0.9.0-mac-x64.dmg) | jw. |
+| Serwer Linux (VPS) | [perfo-daily-server-linux.tar.gz](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.9.0/perfo-daily-server-linux.tar.gz) | Instalacja jednym poleceniem — sekcja „Serwer na VPS” niżej. Aktualizuje się sam o 6:30. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-## Serwer na VPS (zalecane dla zespołu)
-
-Serwer działa 24/7, poranny cykl o 7:00 nie zależy od żadnego komputera, a aplikacje specjalistów łączą się z nim przez internet (HTTPS).
-
-**Potrzebne:** VPS z Ubuntu 24.04 lub Debian 12 (min. 2 vCPU, 4 GB RAM, 40 GB SSD), subdomena (np. `perfo.twojadomena.pl`) z rekordem **A** wskazującym na IP serwera.
-
-1. Zaloguj się na VPS przez SSH i uruchom:
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/levelupstudioPL/performance-app-public/main/install.sh -o install.sh
-   sudo bash install.sh perfo.twojadomena.pl
-   ```
-   Na końcu skrypt poprosi o e-mail i hasło administratora.
-2. W Google Cloud (Dane logowania → klient OAuth typu **Aplikacja internetowa**) dodaj URI przekierowania `https://perfo.twojadomena.pl/api/google/callback`.
-3. Otwórz `https://perfo.twojadomena.pl`, zaloguj się, w Ustawieniach wpisz klucze i połącz konto Google.
-4. W aplikacji na komputerach: ekran logowania → **Zmień adres serwera** → `https://perfo.twojadomena.pl`.
-
-Przydatne polecenia na serwerze: `sudo perfo-cli reset-password --email …` (nowe hasło, zdjęcie blokady), `sudo perfo-update` (aktualizacja teraz), `journalctl -u perfo-daily -f` (logi).
-
 ## Historia zmian
+
+### 0.9.0 — 2026-12-21
+
+- **Serwer na VPS (P0-1):** nowa paczka „Serwer Linux” i instalacja jednym poleceniem na Ubuntu 24.04 / Debian 12 — HTTPS (Let's Encrypt), usługa działająca 24/7, poranny cykl o 7:00 bez włączonego komputera, codzienna aktualizacja o 6:30 z kopią bazy, zapora. Aplikacje na komputerach łączą się z serwerem przez „Zmień adres serwera”.
+- Reset hasła na serwerze bez pulpitu: `sudo perfo-cli reset-password --email …` (nowe hasło i zdjęcie blokady). Link „Nie pamiętasz hasła?” za serwerem w sieci nie otwiera resetu — działa tylko na komputerze z serwerem.
+- Blokada „pobieranie/przeliczanie” działa też między porannym cyklem a serwerem (osobne procesy).
 
 ### 0.8.2 — 2026-12-21
 
@@ -100,14 +89,6 @@ Przydatne polecenia na serwerze: `sudo perfo-cli reset-password --email …` (no
 - **Historia zmian z Google Ads (P1-3):** pobierana codziennie (30 dni wstecz). Nowa reguła „spadek przychodu po zmianie w kampanii” — kto, kiedy i co zmienił, przychód 7 dni przed vs po. Weryfikacja karty pokazuje, czy po „Zrobione” w Ads faktycznie była zmiana (i czyja). Automatyczne zmiany Google są pomijane.
 - **Uczciwsza weryfikacja (P2-4):** efekt poprawki jest korygowany o zmianę tej samej metryki u podobnych obiektów, których nikt nie ruszał (grupa kontrolna, min. 5 obiektów) — sezonowość i zmiany całego konta nie udają już sukcesu ani porażki. Nowy wynik: „pogorszenie”.
 - **Ceny konkurencji (P1-4):** połączenie z monitoringiem cen x-komu (dopasowanie po SKU). Nowa kategoria kart „Cena”: produkt nierentowny w kampanii i droższy od najtańszej konkurencji o ponad 5% (z informacją, czy to promocja konkurenta). Ustawienia i ręczne pobranie: Dane → Ceny konkurencji.
-
-### 0.5.0 — 2026-12-17
-
-- **Kopie zapasowe bazy:** codziennie przed porannym przeliczeniem (7 ostatnich) i przyciskiem „Zrób kopię teraz” (Dane, admin). Dodatkowa kopia na dysk sieciowy/OneDrive: `BACKUP_COPY_DIR` w `.env`.
-- **Dane demo:** ostrzeżenie na koncie z danymi demo i przycisk „Usuń dane demo” (usuwa tylko wygenerowane wiersze i karty z nich policzone). Generowanie demo jest zablokowane, gdy w bazie są prawdziwe dane.
-- **Kalibracja konta** (Dane): cele ROAS/CPA z rzeczywistymi wartościami z 28 dni obok, edycja marż kategorii z progiem opłacalności, lista kategorii z największym kosztem do szybkiego dodania, dni promocji jako zakresy (`2026-11-24..2026-12-01`). Naprawione: zmiana numeru usługi GA4 z ekranu konta nie była zapisywana.
-- **Alert o porannym cyklu:** baner dla leada/admina i powiadomienie w aplikacji desktopowej, gdy cykl skończył się błędem albo nie było udanego cyklu od ponad doby; lista konkretnych problemów.
-- **Trafność reguł** (Reguły): dla każdej reguły ile kart było na liście, zrobionych, odłożonych, odrzuconych (z powodami), trafność i skuteczność po weryfikacji; reguły do przeglądu na górze.
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
