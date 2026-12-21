@@ -52,6 +52,24 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
+## Serwer na VPS (zalecane dla zespołu)
+
+Serwer działa 24/7, poranny cykl o 7:00 nie zależy od żadnego komputera, a aplikacje specjalistów łączą się z nim przez internet (HTTPS).
+
+**Potrzebne:** VPS z Ubuntu 24.04 lub Debian 12 (min. 2 vCPU, 4 GB RAM, 40 GB SSD), subdomena (np. `perfo.twojadomena.pl`) z rekordem **A** wskazującym na IP serwera.
+
+1. Zaloguj się na VPS przez SSH i uruchom:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/levelupstudioPL/performance-app-public/main/install.sh -o install.sh
+   sudo bash install.sh perfo.twojadomena.pl
+   ```
+   Na końcu skrypt poprosi o e-mail i hasło administratora.
+2. W Google Cloud (Dane logowania → klient OAuth typu **Aplikacja internetowa**) dodaj URI przekierowania `https://perfo.twojadomena.pl/api/google/callback`.
+3. Otwórz `https://perfo.twojadomena.pl`, zaloguj się, w Ustawieniach wpisz klucze i połącz konto Google.
+4. W aplikacji na komputerach: ekran logowania → **Zmień adres serwera** → `https://perfo.twojadomena.pl`.
+
+Przydatne polecenia na serwerze: `sudo perfo-cli reset-password --email …` (nowe hasło, zdjęcie blokady), `sudo perfo-update` (aktualizacja teraz), `journalctl -u perfo-daily -f` (logi).
+
 ## Historia zmian
 
 ### 0.8.2 — 2026-12-21
