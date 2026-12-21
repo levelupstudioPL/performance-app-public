@@ -42,17 +42,21 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.8.1** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.8.2** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.8.1.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.1/PerfoDaily-Setup-0.8.1.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.8.1-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.1/PerfoDaily-0.8.1-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.8.1-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.1/PerfoDaily-0.8.1-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.8.2.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.2/PerfoDaily-Setup-0.8.2.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.8.2-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.2/PerfoDaily-0.8.2-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.8.2-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.2/PerfoDaily-0.8.2-mac-x64.dmg) | jw. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.8.2 — 2026-12-21
+
+- Naprawiony „Błąd serwera” przy przeliczaniu listy w trakcie pobierania danych z Google Ads (baza była zajęta przez pobieranie dużego konta). Pobieranie, przeliczanie i poranny cykl idą teraz po kolei; gdy coś już trwa, aplikacja mówi to wprost zamiast pokazywać błąd.
 
 ### 0.8.1 — 2026-12-21
 
@@ -86,10 +90,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 - **Kalibracja konta** (Dane): cele ROAS/CPA z rzeczywistymi wartościami z 28 dni obok, edycja marż kategorii z progiem opłacalności, lista kategorii z największym kosztem do szybkiego dodania, dni promocji jako zakresy (`2026-11-24..2026-12-01`). Naprawione: zmiana numeru usługi GA4 z ekranu konta nie była zapisywana.
 - **Alert o porannym cyklu:** baner dla leada/admina i powiadomienie w aplikacji desktopowej, gdy cykl skończył się błędem albo nie było udanego cyklu od ponad doby; lista konkretnych problemów.
 - **Trafność reguł** (Reguły): dla każdej reguły ile kart było na liście, zrobionych, odłożonych, odrzuconych (z powodami), trafność i skuteczność po weryfikacji; reguły do przeglądu na górze.
-
-### 0.4.10 — 2026-12-17
-
-- **Sieci firmowe z inspekcją SSL (np. Fortinet):** serwer ufa też certyfikatom z systemu (Pęk kluczy macOS, magazyn certyfikatów Windows), więc logowanie Google, pobieranie danych, aktualizacje i Claude działają w biurze, gdy IT wgra certyfikat firmowy do systemu. Wyłączenie: `PERFO_SYSTEM_CERTS=0`.
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
