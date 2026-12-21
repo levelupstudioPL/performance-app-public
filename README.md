@@ -42,17 +42,22 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.7.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.8.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.7.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.7.0/PerfoDaily-Setup-0.7.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.7.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.7.0/PerfoDaily-0.7.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.7.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.7.0/PerfoDaily-0.7.0-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.8.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.0/PerfoDaily-Setup-0.8.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.8.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.0/PerfoDaily-0.8.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.8.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.0/PerfoDaily-0.8.0-mac-x64.dmg) | jw. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.8.0 — 2026-12-21
+
+- **Ruch Apple dla aplikacji „Predykcja zakupów”:** po porannym cyklu serwer liczy wyświetlenia kart produktu, koszyki i zakupy z GA4 oraz wyniki Shopping/PMax i wyszukiwane hasła z Google Ads dla linii Apple (iPhone, AirPods, Apple Watch; urządzenia i akcesoria osobno) i wypycha agregat dzień × konto × linia do repo predykcji. Konfiguracja i jednorazowe pobranie historii premier: Ustawienia Google → „Predykcja zakupów”. CLI: `python -m app.cli predykcja-ruch --od 2025-08-01`.
+- Token GitHub dla predykcji trzymany w Menedżerze poświadczeń (jak pozostałe sekrety); błąd eksportu widać w alercie porannego cyklu.
 
 ### 0.7.0 — 2026-12-17
 
@@ -89,13 +94,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 - Baza nie zgłasza już „database is locked” przy dużych importach (drugi zapis czeka do minuty).
 - Nie można uruchomić dwóch pobierań naraz — drugie kliknięcie pokazuje „Pobieranie już trwa”.
 - Produkty i landingi GA4 pobierane maksymalnie za 45 dni (reguły sięgają ok. 42 dni wstecz); pozostałe źródła za pełny wybrany okres.
-
-### 0.4.7 — 2026-12-16
-
-- Naprawiony „Błąd serwera” na końcu każdego pobierania z API (zapis dziennika zdarzeń).
-- Błąd jednego źródła nie blokuje pozostałych; przy każdym źródle widać konkretny powód.
-- Wyszukiwane hasła pobierane tylko z kliknięciami (reguły i tak wymagają kosztu lub konwersji).
-- Wydania budują się po kolei — starsza wersja nie zostaje już oznaczona jako najnowsza.
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
