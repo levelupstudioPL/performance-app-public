@@ -42,17 +42,22 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.8.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.8.1** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.8.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.0/PerfoDaily-Setup-0.8.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.8.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.0/PerfoDaily-0.8.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.8.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.0/PerfoDaily-0.8.0-mac-x64.dmg) | jw. |
+| Windows 10/11 | [PerfoDaily-Setup-0.8.1.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.1/PerfoDaily-Setup-0.8.1.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.8.1-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.1/PerfoDaily-0.8.1-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.8.1-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.8.1/PerfoDaily-0.8.1-mac-x64.dmg) | jw. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.8.1 — 2026-12-21
+
+- **„Nie pamiętasz hasła? Ustaw nowe”** na ekranie logowania: na komputerze, na którym działa serwer, od razu otwiera ustawianie nowego hasła i zdejmuje blokadę konta po zbyt wielu próbach (na innych komputerach podpowiada, by poprosić administratora).
+- Naprawiona niewidoczna ikona Perfo Daily w zasobniku Windows (plik ikony nie trafiał do instalatora).
 
 ### 0.8.0 — 2026-12-21
 
@@ -85,15 +90,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ### 0.4.10 — 2026-12-17
 
 - **Sieci firmowe z inspekcją SSL (np. Fortinet):** serwer ufa też certyfikatom z systemu (Pęk kluczy macOS, magazyn certyfikatów Windows), więc logowanie Google, pobieranie danych, aktualizacje i Claude działają w biurze, gdy IT wgra certyfikat firmowy do systemu. Wyłączenie: `PERFO_SYSTEM_CERTS=0`.
-
-### 0.4.9 — 2026-12-16
-
-- **Serwer aktualizuje się sam (Windows):** codziennie o 6:30, przed porannym przeliczeniem, oraz kilka minut po zalogowaniu (gdy komputer był wyłączony rano). Instalacja jest cicha, serwer uruchamia się ponownie sam. Wyłączenie: `AUTO_UPDATE=false` w pliku `.env` w katalogu danych. macOS: powiadomienie o nowej wersji (podmiana ręczna, bez podpisu Apple).
-- **Historia zmian** na stronie pobierania i w opisie każdego wydania.
-- Import dużych kont (x-kom): duplikaty produktów z wielu grup reklam są sumowane już przy pobieraniu, zapis do bazy idzie paczkami.
-- Baza nie zgłasza już „database is locked” przy dużych importach (drugi zapis czeka do minuty).
-- Nie można uruchomić dwóch pobierań naraz — drugie kliknięcie pokazuje „Pobieranie już trwa”.
-- Produkty i landingi GA4 pobierane maksymalnie za 45 dni (reguły sięgają ok. 42 dni wstecz); pozostałe źródła za pełny wybrany okres.
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
