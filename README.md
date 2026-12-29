@@ -42,18 +42,24 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.10.2** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.11.0** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.10.2.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.10.2/PerfoDaily-Setup-0.10.2.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.10.2-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.10.2/PerfoDaily-0.10.2-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.10.2-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.10.2/PerfoDaily-0.10.2-mac-x64.dmg) | jw. |
-| Serwer Linux (VPS) | [perfo-daily-server-linux.tar.gz](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.10.2/perfo-daily-server-linux.tar.gz) | Instalacja jednym poleceniem — sekcja „Serwer na VPS” niżej. Aktualizuje się sam o 6:30. |
+| Windows 10/11 | [PerfoDaily-Setup-0.11.0.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.0/PerfoDaily-Setup-0.11.0.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.11.0-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.0/PerfoDaily-0.11.0-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.11.0-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.0/PerfoDaily-0.11.0-mac-x64.dmg) | jw. |
+| Serwer Linux (VPS) | [perfo-daily-server-linux.tar.gz](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.0/perfo-daily-server-linux.tar.gz) | Instalacja jednym poleceniem — sekcja „Serwer na VPS” niżej. Aktualizuje się sam o 6:30. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.11.0 — 2026-12-29
+
+- **Chmura, etap 2 — wspólna baza (Neon):** Dane → „Wspólna baza (Neon)” → wklej adres bazy. Aplikacja kopiuje do niej użytkowników, karty, „Zrobione” i kalibrację, a adres przekazuje do chmury. Od następnego cyklu listy policzone w chmurze widać w aplikacji, a obsłużone karty widzi cykl. Surowe dane Ads i GA4 zostają poza bazą.
+- Gdy działa chmura, komputer z serwerem nie wysyła już drugiego raportu mailowego, a przy wspólnej bazie nie liczy list drugi raz.
+- Brak połączenia ze wspólną bazą jest opisany wprost. Awaryjny powrót do bazy na komputerze: `perfo-server --state-db-off`.
 
 ### 0.10.2 — 2026-12-29
 
@@ -83,11 +89,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ### 0.8.2 — 2026-12-21
 
 - Naprawiony „Błąd serwera” przy przeliczaniu listy w trakcie pobierania danych z Google Ads (baza była zajęta przez pobieranie dużego konta). Pobieranie, przeliczanie i poranny cykl idą teraz po kolei; gdy coś już trwa, aplikacja mówi to wprost zamiast pokazywać błąd.
-
-### 0.8.1 — 2026-12-21
-
-- **„Nie pamiętasz hasła? Ustaw nowe”** na ekranie logowania: na komputerze, na którym działa serwer, od razu otwiera ustawianie nowego hasła i zdejmuje blokadę konta po zbyt wielu próbach (na innych komputerach podpowiada, by poprosić administratora).
-- Naprawiona niewidoczna ikona Perfo Daily w zasobniku Windows (plik ikony nie trafiał do instalatora).
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
