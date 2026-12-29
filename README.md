@@ -42,18 +42,25 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.11.2** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.11.3** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.11.2.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/PerfoDaily-Setup-0.11.2.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.11.2-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/PerfoDaily-0.11.2-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.11.2-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/PerfoDaily-0.11.2-mac-x64.dmg) | jw. |
-| Serwer Linux (VPS) | [perfo-daily-server-linux.tar.gz](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/perfo-daily-server-linux.tar.gz) | Instalacja jednym poleceniem — sekcja „Serwer na VPS” niżej. Aktualizuje się sam o 6:30. |
+| Windows 10/11 | [PerfoDaily-Setup-0.11.3.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.3/PerfoDaily-Setup-0.11.3.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.11.3-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.3/PerfoDaily-0.11.3-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.11.3-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.3/PerfoDaily-0.11.3-mac-x64.dmg) | jw. |
+| Serwer Linux (VPS) | [perfo-daily-server-linux.tar.gz](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.3/perfo-daily-server-linux.tar.gz) | Instalacja jednym poleceniem — sekcja „Serwer na VPS” niżej. Aktualizuje się sam o 6:30. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.11.3 — 2026-12-29
+
+- **Status** pokazuje świeżość danych z chmury (wcześniej tylko dane pobrane na ten komputer, np. GA4 sprzed 14 dni).
+- Codzienne pobieranie samo uzupełnia dziury po awarii albo wyłączonym komputerze (do 45 dni wstecz).
+- Naprawiony licznik weryfikacji po podłączeniu Neon („1313 b/d”).
+- Drugi komputer ze wspólną bazą (np. Mac) nie liczy rano własnych list, gdy robi to chmura.
 
 ### 0.11.2 — 2026-12-29
 
@@ -84,11 +91,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 
 - Naprawione pobieranie GA4: błąd „401 Request had invalid authentication credentials” pojawiał się po godzinie od połączenia konta Google, bo aplikacja nie odświeżała tokenu. Ponowne łączenie konta nie jest potrzebne.
 - Instrukcja tokenu GitHub w panelu „Chmura” wymienia też wymagane uprawnienie **Workflows**.
-
-### 0.10.0 — 2026-12-23
-
-- **Chmura, etap 1 — poranny cykl bez włączonego komputera:** Dane → „Chmura” → „Przenieś do chmury”. Aplikacja zapisuje w Twoim **prywatnym** repo GitHub zaszyfrowane sekrety (ustawienia, klucze, połączenie Google, użytkownicy i kalibracja), workflow cyklu i uruchamia pierwsze pobranie 90 dni. Od tej chwili co rano GitHub Actions pobiera dane, przelicza listy, weryfikuje poprawki i wysyła raport; baza zostaje w wydaniu „data” tego repo. Status ostatniego przebiegu i przycisk „Uruchom cykl teraz” są w tym samym panelu.
-- **Ochrona danych:** eksport podglądu web i ruchu do predykcji odmawia zapisu do publicznego repo (dane kont tylko do prywatnych).
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
