@@ -42,18 +42,23 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 ## Pobierz najnowszą wersję
 
 <!-- DOWNLOADS:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
-**Aktualna wersja: 0.11.1** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
+**Aktualna wersja: 0.11.2** (wszystkie wydania: [Releases](https://github.com/levelupstudioPL/performance-app-public/releases))
 
 | System | Pobierz | Uwagi |
 |---|---|---|
-| Windows 10/11 | [PerfoDaily-Setup-0.11.1.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.1/PerfoDaily-Setup-0.11.1.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
-| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.11.1-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.1/PerfoDaily-0.11.1-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
-| macOS Intel | [PerfoDaily-0.11.1-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.1/PerfoDaily-0.11.1-mac-x64.dmg) | jw. |
-| Serwer Linux (VPS) | [perfo-daily-server-linux.tar.gz](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.1/perfo-daily-server-linux.tar.gz) | Instalacja jednym poleceniem — sekcja „Serwer na VPS” niżej. Aktualizuje się sam o 6:30. |
+| Windows 10/11 | [PerfoDaily-Setup-0.11.2.exe](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/PerfoDaily-Setup-0.11.2.exe) | Serwer + aplikacja (typ „Serwer + aplikacja” u prowadzącego, „Tylko aplikacja” u specjalistów). SmartScreen: *Więcej informacji → Uruchom mimo to*. |
+| macOS Apple Silicon (M1–M4) | [PerfoDaily-0.11.2-mac-arm64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/PerfoDaily-0.11.2-mac-arm64.dmg) | Przeciągnij obie aplikacje do Applications; pierwsze uruchomienie: *prawy klik → Otwórz*. |
+| macOS Intel | [PerfoDaily-0.11.2-mac-x64.dmg](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/PerfoDaily-0.11.2-mac-x64.dmg) | jw. |
+| Serwer Linux (VPS) | [perfo-daily-server-linux.tar.gz](https://github.com/levelupstudioPL/performance-app-public/releases/download/perfo-v0.11.2/perfo-daily-server-linux.tar.gz) | Instalacja jednym poleceniem — sekcja „Serwer na VPS” niżej. Aktualizuje się sam o 6:30. |
 <!-- DOWNLOADS:END -->
 
 <!-- CHANGELOG:START — ten blok podmienia automatycznie workflow publikacji; nie edytuj ręcznie -->
 ## Historia zmian
+
+### 0.11.2 — 2026-12-29
+
+- Podłączanie wspólnej bazy (Neon) trwa sekundy zamiast kilkunastu minut — karty są kopiowane paczkami.
+- Godziny cyklu, importów i przeliczeń są w czasie polskim (wcześniej pokazywały się o godzinę wcześniej).
 
 ### 0.11.1 — 2026-12-29
 
@@ -84,12 +89,6 @@ Każde wykrycie dostaje wynik `wartość × pewność × pilność × nowość`.
 
 - **Chmura, etap 1 — poranny cykl bez włączonego komputera:** Dane → „Chmura” → „Przenieś do chmury”. Aplikacja zapisuje w Twoim **prywatnym** repo GitHub zaszyfrowane sekrety (ustawienia, klucze, połączenie Google, użytkownicy i kalibracja), workflow cyklu i uruchamia pierwsze pobranie 90 dni. Od tej chwili co rano GitHub Actions pobiera dane, przelicza listy, weryfikuje poprawki i wysyła raport; baza zostaje w wydaniu „data” tego repo. Status ostatniego przebiegu i przycisk „Uruchom cykl teraz” są w tym samym panelu.
 - **Ochrona danych:** eksport podglądu web i ruchu do predykcji odmawia zapisu do publicznego repo (dane kont tylko do prywatnych).
-
-### 0.9.0 — 2026-12-21
-
-- **Serwer na VPS (P0-1):** nowa paczka „Serwer Linux” i instalacja jednym poleceniem na Ubuntu 24.04 / Debian 12 — HTTPS (Let's Encrypt), usługa działająca 24/7, poranny cykl o 7:00 bez włączonego komputera, codzienna aktualizacja o 6:30 z kopią bazy, zapora. Aplikacje na komputerach łączą się z serwerem przez „Zmień adres serwera”.
-- Reset hasła na serwerze bez pulpitu: `sudo perfo-cli reset-password --email …` (nowe hasło i zdjęcie blokady). Link „Nie pamiętasz hasła?” za serwerem w sieci nie otwiera resetu — działa tylko na komputerze z serwerem.
-- Blokada „pobieranie/przeliczanie” działa też między porannym cyklem a serwerem (osobne procesy).
 
 Starsze wersje: [CHANGELOG.md](https://github.com/levelupstudioPL/performance-app-public/blob/main/CHANGELOG.md)
 <!-- CHANGELOG:END -->
